@@ -7,12 +7,12 @@ workflow_dispatch:
 
 招聘:
 建立:
-连续的: ubuntu-最新
+连续的: Ubuntu-最新
 步骤:
-      - 姓名: 结账
-uses: 操作/结帐@v4
+      - 姓名: 结账姓名账姓名: 结账
+uses: 操作/结帐@v4      - 姓名作/结帐@v4      - 姓名: 解压缩项目
 
-      - 姓名: 解压缩项目
+姓名姓名: 解压缩项目
 跑: |
 mkdir-p提取
 解压缩-O ClearLens_Phase2*.zip-d已提取
