@@ -1,42 +1,45 @@
-name: Build ClearLens APK
+姓名: 构建ClearLens安装包
 
-on:
-  push:
-    branches: [ main, master ]
-  workflow_dispatch:
+在……之上:
+推:
+分支机构: [主要的,掌握]
+workflow_dispatch:
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+招聘:
+建立:
+连续的: ubuntu-最新
+步骤:
+      - 姓名: 结账
+uses: 操作/结帐@v4
 
-      - name: Unzip project
-        run: |
-          mkdir -p extracted
-          unzip -o ClearLens_Phase2*.zip -d extracted
+      - 姓名: 解压缩项目
+跑: |
+mkdir-p提取
+解压缩-O ClearLens_Phase2*.zip-d已提取
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
+      - 姓名: 设置JDK17
+uses: 操作/设置-Java@v4
+和……一起:
+分布: 子
+java版: '17'
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.7'
+      - 姓名: 设置渐变
+uses: gradle/操作/设置-gradle@v4
+和……一起:
+gradle-version: '8.7'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - 姓名: 查看Android SDK
+跑: |
+回声"ANDROID_HOME=$ANDROID_HOME"
+回声"ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+是|"${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"没有任何的法律规定.
 
-      - name: Build Debug APK
-        working-directory: extracted/android-app
-        run: gradle assembleDebug --no-daemon
+      - 姓名: 生成调试安装包
+工作目录: extracted/android-app
+跑: 编辑器的编辑器
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: ClearLens-Android-APK
-          path: extracted/android-app/app/build/outputs/apk/debug/app-debug.apk
+      - 姓名: 上传安装包
+uses: 操作/上载工件@v4
+和……一起:
+姓名: ClearLens-Android-APK
+路径: extracted/android-app/app/build/outputs/apk/debug/app-debug.APK
